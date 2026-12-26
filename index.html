@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Erika & Nuria · Nuestro 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d1a14; --cream:#fff6e6; --mint:#b9f5cf; --green:#17c964; --forest:#0f3d2b;
+  --pink:#ff5c93; --lilac:#c9b8ff; --sun:#ffd84d; --night:#14103a; --red:#ff4a3d;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --serif:"Newsreader",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--display);color:var(--ink);display:grid;place-items:center;user-select:none;-webkit-user-select:none}
+#app{position:relative;width:min(100vw,calc(100dvh*9/16));height:100dvh;overflow:hidden;background:var(--cream)}
+@media (min-width:700px){#app{height:min(100dvh,900px);width:calc(min(100dvh,900px)*9/16);border-radius:22px}}
+
+/* barras de progreso */
+#bars{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;gap:4px;padding:calc(env(safe-area-inset-top) + 10px) 12px 0}
+#bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden;mix-blend-mode:difference}
+#bars i b{display:block;height:100%;width:0;background:#fff}
+#bars i.done b{width:100%}
+#sound{position:absolute;z-index:21;top:calc(env(safe-area-inset-top) + 22px);right:14px;font:600 12px var(--display);color:#fff;mix-blend-mode:difference;opacity:.8}
+
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:64px 26px 40px;opacity:0;visibility:hidden;transition:opacity .35s ease}
+.slide.on{opacity:1;visibility:visible}
+.slide>*{position:relative;z-index:2}
+
+/* entradas animadas */
+.slide .in{opacity:0;transform:translateY(26px)}
+.slide.on .in{animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+.slide.on .in.d1{animation-delay:.25s}.slide.on .in.d2{animation-delay:.6s}.slide.on .in.d3{animation-delay:1.1s}.slide.on .in.d4{animation-delay:1.7s}.slide.on .in.d5{animation-delay:2.3s}
+@keyframes up{to{opacity:1;transform:none}}
+.slide .pop{opacity:0;transform:scale(.6) rotate(-6deg)}
+.slide.on .pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+
+.kicker{font-weight:600;font-size:15px;letter-spacing:.02em;text-transform:uppercase;opacity:.75}
+h1,h2{font-weight:800;line-height:.92;letter-spacing:-.035em}
+h1{font-size:clamp(48px,15vw,78px)}
+h2{font-size:clamp(34px,10vw,52px)}
+.big{font-weight:800;font-size:clamp(70px,23vw,124px);line-height:.85;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+p.t{font-size:clamp(19px,5.4vw,24px);line-height:1.25;font-weight:600;max-width:26ch}
+.serif{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:0}
+.small{font-size:14px;opacity:.7;line-height:1.35;max-width:32ch}
+.gap>*+*{margin-top:18px}
+
+.photo{position:absolute;inset:0;z-index:0}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.78) 100%)}
+.onphoto{color:#fff;justify-content:flex-end}
+
+.polaroid{background:#fff;padding:8px 8px 34px;box-shadow:0 14px 40px rgba(0,0,0,.28);border-radius:3px}
+.polaroid img{display:block;width:100%;height:100%;object-fit:cover}
+.polaroid span{display:block;font:italic 18px var(--serif);text-align:center;margin-top:6px;color:#222}
+
+.bar{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.bar .fill{height:44px;border-radius:12px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1) .5s;display:flex;align-items:center;padding:0 12px;color:var(--ink);white-space:nowrap;min-width:0}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px;text-align:center}
+.vs .n{font-size:clamp(40px,12vw,62px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.vs .who{font-size:14px;font-weight:600;opacity:.75;margin-top:4px}
+.row3>*+*{margin-top:22px}
+.chip{display:inline-block;padding:6px 12px;border-radius:99px;font-weight:600;font-size:14px}
+
+/* fondos por pantalla */
+.s-intro{background:var(--forest);color:var(--mint)}
+.s-green{background:var(--green)}
+.s-pink{background:var(--pink)}
+.s-lilac{background:var(--lilac)}
+.s-sun{background:var(--sun)}
+.s-night{background:var(--night);color:#fff}
+.s-mint{background:var(--mint)}
+.s-cream{background:var(--cream)}
+.s-red{background:var(--red);color:var(--cream)}
+.s-forest{background:var(--forest);color:#fff}
+
+/* formas decorativas */
+.blob{position:absolute;border-radius:50%;z-index:1}
+.spin{animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* timeline */
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.months figure{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;opacity:0;transform:scale(.85)}
+.slide.on .months figure{animation:pop .5s cubic-bezier(.3,1.5,.5,1) forwards}
+.months img{width:100%;height:100%;object-fit:cover}
+.months figcaption{position:absolute;left:6px;bottom:5px;color:#fff;font-weight:800;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+
+.collage{position:relative;height:56%;margin-top:14px}
+.collage .polaroid{position:absolute;width:52%;aspect-ratio:3/4;opacity:0}
+.slide.on .collage .polaroid{animation:drop .7s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(var(--r)) scale(1.15)}to{opacity:1;transform:rotate(var(--r))}}
+
+.song{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.12);border-radius:14px;padding:12px}
+.song .cover{width:56px;height:56px;border-radius:8px;display:grid;place-items:center;font-size:26px;flex:none}
+.song b{display:block;font-size:18px}
+.song small{opacity:.7;font-size:13px}
+.eq{display:flex;gap:3px;align-items:flex-end;height:18px;margin-left:auto}
+.eq i{width:3px;background:var(--green);animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+
+.bubble{background:#fff;color:#111;border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:18px;max-width:85%;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.bubble.me{background:#d9fdd3;border-radius:18px 18px 4px 18px;margin-left:auto}
+.bubble time{display:block;font-size:11px;opacity:.5;text-align:right;margin-top:4px}
+
+.deleted{font-style:italic;opacity:.65;display:flex;gap:8px;align-items:center}
+
+.summary{background:var(--forest);color:#fff;border-radius:18px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.summary .full{grid-column:1/-1}
+.summary .lab{font-size:12px;opacity:.65;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.summary .val{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.summary .ph{height:150px;border-radius:12px;overflow:hidden}
+.summary .ph img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+
+#hint{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);left:0;right:0;text-align:center;font-weight:600;font-size:14px;z-index:5;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+#tapL,#tapR{position:absolute;top:0;bottom:0;z-index:10}
+#tapL{left:0;width:30%}#tapR{right:0;width:70%}
+#restart{display:inline-block;margin-top:16px;padding:12px 18px;border-radius:99px;background:var(--green);color:var(--ink);font-weight:800;border:0;font-family:inherit;font-size:16px;position:relative;z-index:12}
+.estatico .slide .in,.estatico .slide .pop,.estatico .months figure,.estatico .collage .polaroid{animation:none!important;opacity:1!important}.estatico .slide .in,.estatico .slide .pop,.estatico .months figure{transform:none!important}.estatico .collage .polaroid{transform:rotate(var(--r))!important}.estatico .bar .fill{transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="bars"></div>
+
+  <!-- 1 · INTRO -->
+  <section class="slide s-intro" data-time="0">
+    <div class="blob" style="width:300px;height:300px;background:var(--green);top:-110px;right:-120px"></div>
+    <div class="blob" style="width:200px;height:200px;background:var(--pink);bottom:-70px;left:-80px"></div>
+    <div class="gap">
+      <p class="kicker in">Erika & Nuria</p>
+      <h1 class="in d1">Nuestro<br>2026<br><span class="serif">wrapped</span> 💚</h1>
+      <p class="t in d2">Un año entero en números, fotos y llamadas eternas.</p>
+    </div>
+    <div id="hint">toca para empezar →</div>
+  </section>
+
+  <!-- 2 · PORTADA -->
+  <section class="slide onphoto">
+    <div class="photo"><img src="img/bp-arbol.jpg" alt="Erika y Nuria en el mercadillo de Navidad de Budapest"></div>
+    <div class="gap">
+      <p class="kicker in">Budapest · noviembre</p>
+      <h2 class="in d1">Antes de nada:<br><span class="serif">gracias por este año.</span></h2>
+      <p class="t in d2">Ahora, los datos. Que no mienten 👀</p>
+    </div>
+  </section>
+
+  <!-- 3 · MENSAJES -->
+  <section class="slide s-green">
+    <div class="gap">
+      <p class="kicker in">Este año nos mandamos</p>
+      <div class="big in d1"><span class="count" data-to="61732">0</span></div>
+      <h2 class="in d2">mensajes.</h2>
+      <p class="t in d3">Eso son <b>169 al día</b>. Todos los días. Durante un año.</p>
+    </div>
+  </section>
+
+  <!-- 4 · QUIÉN ESCRIBE MÁS -->
+  <section class="slide s-cream">
+    <div class="gap">
+      <p class="kicker in">¿Quién escribe más?</p>
+      <h2 class="in d1">Erika, <span class="serif">obviamente.</span></h2>
+      <div class="in d2" style="margin-top:28px">
+        <div class="bar"><div class="fill" data-w="100" style="background:var(--pink)">Erika · 34.996</div></div>
+        <div class="bar" style="margin-top:10px"><div class="fill" data-w="76" style="background:var(--green)">Nuria · 26.736</div></div>
+      </div>
+      <p class="t in d3">Y también es la que suele empezar la conversación: <b>244 veces</b> contra 198.</p>
+    </div>
+  </section>
+
+  <!-- 5 · DÍAS / RACHA -->
+  <section class="slide s-lilac">
+    <div class="gap">
+      <p class="kicker in">Días que hablamos</p>
+      <div class="big in d1"><span class="count" data-to="353">0</span><span style="font-size:.4em;letter-spacing:-.02em">/356</span></div>
+      <p class="t in d2">Ni una sola vez pasamos más de 3 días sin escribirnos.</p>
+      <div class="in d3" style="background:var(--ink);color:var(--lilac);border-radius:18px;padding:18px">
+        <div class="kicker" style="opacity:.8">🔥 Racha actual</div>
+        <div style="font-size:44px;font-weight:800;letter-spacing:-.03em">120 días seguidos</div>
+        <div class="small" style="opacity:.8">desde el 25 de agosto. Y contando.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · CRIATURAS DE LA NOCHE -->
+  <section class="slide onphoto">
+    <div class="photo"><img src="img/noche.jpg" alt="De noche frente al Parlamento" style="object-position:62% 50%"></div>
+    <div class="gap">
+      <p class="kicker in">Nuestra hora del año</p>
+      <div class="big in d1">00:00</div>
+      <p class="t in d2">Somos criaturas de la noche 🌙 Entre las 12 y las 5 de la madrugada nos mandamos <b>14.000 mensajes</b>.</p>
+      <p class="small in d3" style="opacity:.85">Erika lidera el turno de noche: 8.319 vs 5.594.</p>
+    </div>
+  </section>
+
+  <!-- 7 · LLAMADAS -->
+  <section class="slide s-night">
+    <div class="blob" style="width:260px;height:260px;border:18px solid var(--green);top:-90px;right:-110px"></div>
+    <div class="gap">
+      <p class="kicker in">Pero lo nuestro es el teléfono 📞</p>
+      <div class="big in d1"><span class="count" data-to="177">0</span>h</div>
+      <h2 class="in d2">hablando por teléfono.</h2>
+      <p class="t in d3">Más de <b>7 días enteros</b> sin colgar.</p>
+      <p class="small in d4">*Y solo cuentan las llamadas que pagué yo 💸</p>
+    </div>
+  </section>
+
+  <!-- 8 · Nº1 -->
+  <section class="slide onphoto">
+    <div class="photo"><img src="img/espejo.jpg" alt="Selfie en el espejo"></div>
+    <div class="gap">
+      <p class="kicker in">Mi contacto nº 1 del año</p>
+      <div class="big in d1"><span class="count" data-to="76">0</span>%</div>
+      <p class="t in d2">de todo lo que hablé por teléfono en 2026 fue contigo.</p>
+      <p class="small in d3" style="opacity:.85">410 llamadas · 174 días · 41 minutos de media</p>
+    </div>
+  </section>
+
+  <!-- 9 · RÉCORDS -->
+  <section class="slide s-sun">
+    <div class="row3">
+      <p class="kicker in">Récords que nadie nos va a quitar</p>
+      <div class="in d1">
+        <div class="kicker">🏆 La llamada más larga</div>
+        <div style="font-size:clamp(54px,17vw,86px);font-weight:800;letter-spacing:-.05em;line-height:.9">5h 21min</div>
+        <div class="small">15 de enero. Sin pausas.</div>
+      </div>
+      <div class="in d2">
+        <div class="kicker">🌚 La más intempestiva</div>
+        <div style="font-size:clamp(36px,11vw,54px);font-weight:800;letter-spacing:-.04em;line-height:.95">5h 18min</div>
+        <div class="small">21 de enero, empezada a las 3 de la mañana.</div>
+      </div>
+      <div class="in d3" style="background:var(--ink);color:var(--sun);border-radius:18px;padding:16px">
+        <div class="kicker">🤯 El 17 de agosto</div>
+        <div style="font-size:40px;font-weight:800;letter-spacing:-.03em">13 horas al teléfono</div>
+        <div class="small" style="opacity:.85">No nos acordamos de qué hablamos. Pero hablamos 13 horas.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · EL AÑO EN FOTOS -->
+  <section class="slide s-cream" style="justify-content:flex-start;padding-top:70px">
+    <p class="kicker in">2026, mes a mes</p>
+    <h2 class="in d1">Lo que <span class="serif">vivimos</span></h2>
+    <div class="months">
+      <figure style="animation-delay:.5s"><img src="img/t-mar.jpg" alt=""><figcaption>Marzo</figcaption></figure>
+      <figure style="animation-delay:.7s"><img src="img/t-abr2.jpg" alt=""><figcaption>Escape room</figcaption></figure>
+      <figure style="animation-delay:.9s"><img src="img/t-may.jpg" alt=""><figcaption>Mayo</figcaption></figure>
+      <figure style="animation-delay:1.1s"><img src="img/t-jun.jpg" alt="" style="object-position:30% 50%"><figcaption>Pintando</figcaption></figure>
+      <figure style="animation-delay:1.3s"><img src="img/t-ago.jpg" alt=""><figcaption>Karaoke 🎤</figcaption></figure>
+      <figure style="animation-delay:1.5s"><img src="img/t-sep.jpg" alt=""><figcaption>Tenerife</figcaption></figure>
+      <figure style="animation-delay:1.7s"><img src="img/t-nov.jpg" alt=""><figcaption>Tus 22 🎂</figcaption></figure>
+      <figure style="animation-delay:1.9s"><img src="img/bp-parlamento.jpg" alt=""><figcaption>Budapest</figcaption></figure>
+      <figure style="animation-delay:2.1s"><img src="img/t-dic.jpg" alt=""><figcaption>Diciembre</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 11 · TENERIFE -->
+  <section class="slide s-mint" style="justify-content:flex-start;padding-top:70px">
+    <p class="kicker in">Septiembre</p>
+    <h2 class="in d1">Tenerife 🌋<br><span class="serif">por encima de las nubes</span></h2>
+    <div class="collage">
+      <div class="polaroid" style="--r:-7deg;left:0;top:6%;animation-delay:.6s"><img src="img/tf-teide.jpg" alt=""><span>el Teide</span></div>
+      <div class="polaroid" style="--r:6deg;right:0;top:0;animation-delay:1.1s"><img src="img/t-sep.jpg" alt=""><span>2.000 m</span></div>
+      <div class="polaroid" style="--r:-2deg;left:24%;top:38%;animation-delay:1.6s"><img src="img/tf-camello.jpg" alt=""><span>y un camello 🐪</span></div>
+    </div>
+  </section>
+
+  <!-- 12 · BUDAPEST -->
+  <section class="slide s-night" style="justify-content:flex-start;padding-top:70px">
+    <p class="kicker in">25 – 29 de noviembre</p>
+    <h2 class="in d1">Budapest ✈️<br><span class="serif">nuestro viaje</span></h2>
+    <div class="collage" style="height:60%">
+      <div class="polaroid" style="--r:-6deg;left:-2%;top:2%;animation-delay:.5s"><img src="img/bp-barco.jpg" alt=""><span>el Danubio</span></div>
+      <div class="polaroid" style="--r:7deg;right:-2%;top:0;animation-delay:.9s"><img src="img/bp-parlamento.jpg" alt=""><span>el Parlamento</span></div>
+      <div class="polaroid" style="--r:3deg;left:2%;top:44%;animation-delay:1.3s"><img src="img/bp-ruinbar.jpg" alt=""><span>ruin bar 🍺</span></div>
+      <div class="polaroid" style="--r:-5deg;right:2%;top:40%;animation-delay:1.7s"><img src="img/bp-fotomaton.jpg" alt="" style="object-position:30% 50%"><span>fotomatón</span></div>
+    </div>
+  </section>
+
+  <!-- 13 · PREMIO ERIKA -->
+  <section class="slide onphoto">
+    <div class="photo"><img src="img/borrados.jpg" alt="Erika en el ruin bar"></div>
+    <div class="gap">
+      <span class="chip in" style="background:var(--pink);color:#fff;align-self:flex-start;width:max-content">🏆 Premio para Erika</span>
+      <h2 class="in d1">La reina del<br><span class="serif">"se eliminó este mensaje"</span></h2>
+      <div class="vs in d2" style="color:#fff">
+        <div><div class="n"><span class="count" data-to="667">0</span></div><div class="who">Erika</div></div>
+        <div style="font-weight:800;opacity:.6">vs</div>
+        <div><div class="n">0</div><div class="who">Nuria</div></div>
+      </div>
+      <p class="small in d3" style="opacity:.9">¿Qué ponía en esos 667? Nunca lo sabremos 🤐</p>
+    </div>
+  </section>
+
+  <!-- 14 · PREMIO NURIA -->
+  <section class="slide onphoto">
+    <div class="photo"><img src="img/fotografa.jpg" alt="Nuria en Budapest" style="object-position:50% 30%"></div>
+    <div class="gap">
+      <span class="chip in" style="background:var(--green);color:var(--ink);align-self:flex-start;width:max-content">🏆 Premio para Nuria</span>
+      <h2 class="in d1">La fotógrafa<br><span class="serif">oficial</span> 📸</h2>
+      <div class="vs in d2" style="color:#fff">
+        <div><div class="n"><span class="count" data-to="1384">0</span></div><div class="who">fotos de Nuria</div></div>
+        <div style="font-weight:800;opacity:.6">vs</div>
+        <div><div class="n">410</div><div class="who">de Erika</div></div>
+      </div>
+      <p class="small in d3" style="opacity:.9">Y la reina del audio: 239 contra 130 🎙️</p>
+    </div>
+  </section>
+
+  <!-- 15 · VOCABULARIO -->
+  <section class="slide s-red">
+    <div class="row3">
+      <p class="kicker in">Nuestro vocabulario</p>
+      <div class="in d1">
+        <div style="font-size:clamp(40px,12vw,60px);font-weight:800;letter-spacing:-.04em;line-height:.9">"joder"</div>
+        <div class="t">Erika <b>160</b> · Nuria 43</div>
+      </div>
+      <div class="in d2">
+        <div style="font-size:clamp(40px,12vw,60px);font-weight:800;letter-spacing:-.04em;line-height:.9">"jajajaja"</div>
+        <div class="t">Erika <b>924</b> · Nuria 750</div>
+      </div>
+      <div class="in d3">
+        <div style="font-size:clamp(40px,12vw,60px);font-weight:800;letter-spacing:-.04em;line-height:.9">"te quiero"</div>
+        <div class="t">Erika <b>75</b> · Nuria 11</div>
+        <div class="small" style="opacity:.9;margin-top:6px">(vale, lo sé. Aquí va uno extra: te quiero 💚)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 · EMOJI -->
+  <section class="slide s-forest" style="text-align:center;align-items:center">
+    <p class="kicker in">Emoji del año</p>
+    <div class="pop" style="font-size:150px;line-height:1.1;margin:10px 0;animation-delay:.4s">💚</div>
+    <p class="t in d2" style="margin:0 auto">El favorito de las dos.<br>Desde el primer día.</p>
+    <div class="in d3" style="display:flex;gap:28px;justify-content:center;margin-top:24px">
+      <div><div style="font-size:48px">😊</div><div class="small">el de Erika</div></div>
+      <div><div style="font-size:48px">🥹</div><div class="small">el de Nuria</div></div>
+    </div>
+  </section>
+
+  <!-- 17 · BEBÉ -->
+  <section class="slide onphoto">
+    <div class="photo"><img src="img/bebe.jpg" alt="Selfie al atardecer"></div>
+    <div class="gap">
+      <p class="kicker in">La palabra "bebé"</p>
+      <div class="in d1" style="display:flex;align-items:flex-end;gap:14px;height:130px">
+        <div style="flex:1;text-align:center"><div style="height:110px;background:var(--pink);border-radius:8px 8px 0 0"></div><div class="small" style="opacity:1">ene–mar<br><b>287</b></div></div>
+        <div style="flex:1;text-align:center"><div style="height:6px;background:var(--pink);border-radius:8px 8px 0 0"></div><div class="small" style="opacity:1">abr–nov<br><b>8</b></div></div>
+        <div style="flex:1;text-align:center"><div style="height:30px;background:var(--green);border-radius:8px 8px 0 0"></div><div class="small" style="opacity:1">diciembre<br><b>8</b></div></div>
+      </div>
+      <p class="t in d2" style="margin-top:34px">Casi desaparece a mitad de año…<br><span class="serif" style="font-size:1.25em">pero en diciembre ha vuelto, bebé 💚</span></p>
+    </div>
+  </section>
+
+  <!-- 18 · CANCIONES -->
+  <section class="slide s-night">
+    <div class="gap">
+      <p class="kicker in">La banda sonora</p>
+      <h2 class="in d1">Nuestras<br><span class="serif">canciones</span> 🎧</h2>
+      <div class="song in d2"><div class="cover" style="background:var(--pink)">👁️</div><div><b>Every Breath You Take</b><small>The Police</small></div><div class="eq"><i></i><i></i><i></i></div></div>
+      <div class="song in d3"><div class="cover" style="background:var(--lilac)">🌧️</div><div><b>Iris</b><small>Goo Goo Dolls</small></div></div>
+      <div class="song in d4"><div class="cover" style="background:var(--green)">💔</div><div><b>Roto por dentro</b><small>Hijos de la Ruina</small></div></div>
+    </div>
+  </section>
+
+  <!-- 19 · PRIMER MENSAJE -->
+  <section class="slide s-mint">
+    <div class="gap">
+      <p class="kicker in">1 de enero · 00:01</p>
+      <h2 class="in d1">El primer mensaje<br><span class="serif">del año fue tuyo</span></h2>
+      <div class="bubble in d2">QUE BONICA<time>00:01</time></div>
+      <div class="bubble in d3">feliz año nuevo bebé 💚 quiero que sepas que estoy muy feliz de tenerte en mi vida…<time>00:01</time></div>
+      <div class="bubble me in d4">te puto amo<time>00:08</time></div>
+    </div>
+  </section>
+
+  <!-- 20 · MENSAJE FINAL -->
+  <section class="slide onphoto">
+    <div class="photo"><img src="img/final.jpg" alt="Erika y Nuria frente al Parlamento"></div>
+    <div class="gap">
+      <p class="kicker in">Para ti, Erika</p>
+      <p class="t in d1" style="font-size:19px;line-height:1.4;max-width:none">Este año nos ha pasado de todo: madrugadas al teléfono hasta las tantas, alguna que otra discusión, Tenerife, Budapest y un 17 de agosto del que no nos acordamos de nada. Y aun así no hubo casi ni un día sin ti.<br><br>Gracias por ser mi persona, por aguantarme y por dejarte hacer mil fotos. Para 2027 quiero lo mismo, pero más. Te quiero, bebé.</p>
+      <p class="serif in d2" style="font-size:30px">— Nuria 💚</p>
+    </div>
+  </section>
+
+  <!-- 21 · RESUMEN -->
+  <section class="slide s-cream">
+    <p class="kicker in" style="margin-bottom:12px">Erika & Nuria · 2026</p>
+    <div class="summary in d1">
+      <div class="ph full"><img src="img/portada.jpg" alt="" style="object-position:60% 40%"></div>
+      <div><div class="lab">Mensajes</div><div class="val">61.732</div></div>
+      <div><div class="lab">Al teléfono</div><div class="val">177 h</div></div>
+      <div><div class="lab">Días hablando</div><div class="val">353</div></div>
+      <div><div class="lab">Emoji</div><div class="val">💚</div></div>
+      <div><div class="lab">Viajes</div><div class="val">Tenerife · Budapest</div></div>
+      <div><div class="lab">Canción</div><div class="val">Every Breath You Take</div></div>
+      <div class="full" style="font:italic 22px var(--serif);text-align:center;opacity:.9">nos vemos en el wrapped 2027</div>
+    </div>
+    <div style="text-align:center;z-index:15"><button id="restart" class="in d2">↺ Ver otra vez</button></div>
+  </section>
+
+  <div id="tapL"></div><div id="tapR"></div>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const bars=document.getElementById('bars');
+slides.forEach(()=>{const i=document.createElement('i');i.appendChild(document.createElement('b'));bars.appendChild(i)});
+const barEls=[...bars.children];
+const DUR=7000;
+let cur=-1,t0=0,raf=null,paused=false,pausedAt=0;
+
+function fmt(n){return n.toLocaleString('es-ES')}
+function runCounts(s){
+  s.querySelectorAll('.count').forEach(el=>{
+    const to=+el.dataset.to,st=performance.now()+400,d=1600;
+    el.textContent='0';
+    (function tick(now){const p=Math.min(1,Math.max(0,(now-st)/d));const e=1-Math.pow(1-p,4);el.textContent=fmt(Math.round(to*e));if(p<1)requestAnimationFrame(tick)})(performance.now());
+  });
+  s.querySelectorAll('.fill').forEach(el=>{el.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>el.style.width=el.dataset.w+'%'))});
+}
+function show(n){
+  if(n<0)n=0;if(n>=slides.length)return;
+  slides.forEach((s,i)=>s.classList.toggle('on',i===n));
+  barEls.forEach((b,i)=>{b.classList.toggle('done',i<n);b.firstChild.style.width=i<n?'100%':'0'});
+  cur=n;t0=performance.now();paused=false;
+  runCounts(slides[n]);
+  cancelAnimationFrame(raf);loop();
+}
+function loop(){
+  raf=requestAnimationFrame(now=>{
+    const auto=slides[cur].dataset.time!=='0' && cur<slides.length-1;
+    if(auto && !paused){
+      const p=Math.min(1,(now-t0)/DUR);
+      barEls[cur].firstChild.style.width=(p*100)+'%';
+      if(p>=1){show(cur+1);return}
+    }
+    loop();
+  });
+}
+const next=()=>show(cur+1),prev=()=>show(cur-1);
+let downAt=0;
+['tapL','tapR'].forEach(id=>{
+  const el=document.getElementById(id);
+  el.addEventListener('pointerdown',()=>{downAt=performance.now();paused=true;pausedAt=performance.now()});
+  el.addEventListener('pointerup',()=>{
+    const held=performance.now()-downAt;
+    t0+=performance.now()-pausedAt;paused=false;
+    if(held<250){id==='tapL'?prev():next()}
+  });
+});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')next();if(e.key==='ArrowLeft')prev()});
+document.getElementById('restart').addEventListener('click',e=>{e.stopPropagation();show(0)});
+// el botón final queda por encima de las zonas táctiles
+document.getElementById('restart').addEventListener('pointerup',e=>e.stopPropagation());
+// precarga
+slides.forEach(s=>s.querySelectorAll('img').forEach(i=>{const im=new Image();im.src=i.src}));
+const q=new URLSearchParams(location.search);
+if(q.has('estatico'))document.querySelectorAll('.count').forEach(e=>{e.classList.remove('count');e.textContent=fmt(+e.dataset.to)});
+show(q.has('s')?(+q.get('s')-1):0);
+if(q.has('pausa'))paused=true;
+if(q.has('estatico'))document.body.classList.add('estatico');
+</script>
+</body>
+</html>
